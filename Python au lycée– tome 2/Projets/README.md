@@ -1,16 +1,19 @@
 # Projets — Tome 2
 
-Dossier pour les 11 projets avancés du Tome 2 (par analogie avec `projet/` dans le Tome 1).
+Les 11 projets avancés du Tome 2 (même logique que `projet/` dans le Tome 1). Calendrier : voir `../../PLAN.md`.
 
-À réaliser en avril-mai 2027 (voir `../../README.md`) :
+| Chapitre | Projet |
+|---|---|
+| 13 | Automates |
+| 14 | Cryptographie |
+| 15 | Le compte est bon |
+| 16 | Le mot le plus long |
+| 17 | Images et matrices |
+| 18 | Ensemble de Mandelbrot |
+| 19 | Images 3D |
+| 20 | Sudoku |
+| 21 | Fractale de Lyapunov |
+| 22 | Big data I |
+| 23 | Big data II |
 
-- Automates
-- Cryptographie
-- Images et matrices
-- Ensemble de Mandelbrot
-- Images 3D
-- Sudoku
-- Fractales
-- Big Data (2 projets)
-
-Un sous-dossier par projet, avec le code et éventuellement un court `README.md` expliquant le projet, comme repère pour GitHub.
+Un sous-dossier par projet, avec le code et un court `README.md` qui présente le projet.
