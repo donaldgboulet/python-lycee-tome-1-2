@@ -271,3 +271,67 @@ print(majuscules("Bonjour le monde !"))      # BONJOUR LE MONDE !
 print(minuscules("PAPA EST DEVENU RICHE"))   # papa est devenu riche
 print(formate_prenom_nom("harry Potter"))    # Harry POTTER
 print(formate_prenom_nom("LORD Voldemort"))  # Lord VOLDEMORT
+
+
+# ===== Chapitre 6 - Activité 5 : Détection de la langue d'un texte =====
+""" Objectifs : déterminer la langue d'un texte à partir de l'analyse
+    des fréquences d'apparition des lettres. """
+
+
+# --- 1 : occurrences_lettre ---
+def occurrences_lettre(lettre, phrase):
+    """Compte combien de fois 'lettre' apparaît dans 'phrase'."""
+    compteur = 0
+    for carac in phrase:
+        if carac == lettre:
+            compteur += 1
+    return compteur
+
+
+# --- 2 : nombre_lettres ---
+def nombre_lettres(phrase):
+    """Compte le nombre total de lettres A-Z (sans espaces ni ponctuation)."""
+    compteur = 0
+    phrase = phrase.upper()
+    for carac in phrase:
+        if carac in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
+            compteur += 1
+    return compteur
+
+
+# --- 3 : pourcentage_lettre (fréquence d'apparition) ---
+def pourcentage_lettre(lettre, phrase):
+    """Renvoie le pourcentage d'apparition de 'lettre' dans 'phrase'."""
+    occurrences = occurrences_lettre(lettre, phrase)
+    total = nombre_lettres(phrase)
+    return (occurrences / total) * 100
+
+
+# --- 4 : affiche_frequences + détection de langue ---
+def affiche_frequences(phrase):
+    """Affiche la fréquence (%) de chaque lettre A-Z de la phrase."""
+    for carac in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
+        print(carac, ":", pourcentage_lettre(carac, phrase))
+
+
+# --- Tests de base ---
+print(pourcentage_lettre("E", "ESPRIT ES TU LA"))   # 16.66...
+
+
+# --- Détection des 4 textes (E haut, K/W ... → langue) ---
+
+# Texte 1 → FRANÇAIS  (E=17%, K=0, W=0)
+affiche_frequences("""TMAIER BERACUO RSU NU REBRA PRCEEH EIANTT NE ONS EBC NU GAOFREM EIMATR RERNAD APR L
+RDUOE LAHECLE UIL TTNI A EUP SREP EC LGNGAEA TE RBONUJO ERMNOUSI DU UBRACEO QUE OVSU""")
+
+# Texte 2 → ALLEMAND  (K=1.9%, W=1.9%)
+affiche_frequences("""WRE TREITE SO TSPA CUDHR AHNCT UND WIND SE STI RED AEVRT MTI ESEIMN IDNK RE ATH END
+NEABNK WLOH IN EMD AMR ER AFTSS HIN IHSERC RE AHTL HIN MRWA EINM SHNO SAW SRTIBG UD SO""")
+
+# Texte 3 → ESPAGNOL  (A=12.5%)
+affiche_frequences("""DSNOACAIF ORP ANU DAEDALRI DNAAEIMTI EQU NNCOSETE EL RSTEOUL SMA AACTFAITNS UQE LE
+TSVAO OINSRVUE DE US ANIGIICANOM EIORDP TOOD RTEIENS RPO LE ITOABOLRROA ED QIUAMALI""")
+
+# Texte 4 → ANGLAIS  (mots : DNA=AND, TEH=THE, SIFH=FISH)
+affiche_frequences("""IMTRUESMME DNA TEH LNGIIV SI EYAS SIFH REA GJPNUIM DNA HET TTNOCO IS GHIH OH OUYR DDADY
+SI IRHC DAN ROUY MA SI DOGO GKOILON OS USHH LTLIET BBYA NDOT OUY CYR NEO OF HESET""")
