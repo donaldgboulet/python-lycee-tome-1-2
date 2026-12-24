@@ -88,7 +88,7 @@ print(distance_hamming("LAPIN","SATIN"))
 
 def latin_cochon(mot):
     
-    if	mot[0] in "aeiuoyEAIUYO":
+    if mot[0] in "aeiuoyEAIUYO":
             print("Votre mot commence par une Voyelle pas besoin alors d'appliquer le latin cochon Merci")
             return mot.upper()
     else:
@@ -194,3 +194,80 @@ print(coupable("ATGC","CTGCAGGAACTTCTTCTGGAAGTACTTCTCCTCCTGCAAATAAAACCTCACCCATGA
 # mais chez elle les deux positions sont vraiment éloignées (position 6 et 59, soit 53 d'écart),
 # contrairement au Colonel Moutarde où elles sont presque collées (34 et 37, seulement 3 d'écart) probablement une coïncidence.
 # Et  Mme Pervenche, M. Leblanc ne sont pas du tout des coupable car le brin "CATA", n'apparait par dans leur ADN du coup la fonction renvoir None pourles deux 
+
+
+
+# ===== Chapitre 6 - Activité 4 : Majuscules / minuscules =====
+""" Objectifs : convertir un mot en majuscules ou en minuscules. """
+
+
+# --- Q1 : décodage du message secret ---
+# Réponse : "Python est symp@"
+
+
+# --- Q2 : afficher les caractères codés de 33 à 127 ---
+# (décommente ces 2 lignes pour voir la table ASCII)
+# for i in range(33, 128):
+#     print(i, "=", chr(i))
+
+
+# --- Q3 : réponses ---
+# chr(ord("a") - 32) = "A"
+# chr(ord("B") + 32) = "b"
+
+
+# --- Q4 : lettre_majuscule ---
+def lettre_majuscule(carac):
+    """Transforme une lettre minuscule en sa majuscule."""
+    return chr(ord(carac) - 32)
+
+
+# --- Q5 : majuscules ---
+def majuscules(phrase):
+    """Met toute une phrase en MAJUSCULES."""
+    resultat = ""
+    for carac in phrase:
+        if carac in "abcdefghijklmnopqrstuvwxyz":
+            resultat = resultat + chr(ord(carac) - 32)
+        else:
+            resultat = resultat + carac
+    return resultat
+
+
+# --- Q5 : minuscules ---
+def minuscules(phrase):
+    """Met toute une phrase en minuscules."""
+    result = ""
+    for carac in phrase:
+        if 65 <= ord(carac) <= 90:
+            result += chr(ord(carac) + 32)
+        else:
+            result += carac
+    return result
+
+
+# --- Q6 : formate_prenom_nom ---
+def trouve_espace(chaine):
+    """Renvoie la position du premier espace d'une chaîne."""
+    for i in range(len(chaine)):
+        if chaine[i] == " ":
+            return i
+
+
+def formate_prenom_nom(personne):
+    """Met un 'prenom nom' au format 'Prenom NOM'."""
+    pos = trouve_espace(personne)
+    nom = personne[pos + 1:]
+    nom = majuscules(nom)
+    prenom = personne[0:pos]
+    prenom = minuscules(prenom)
+    prenom = lettre_majuscule(prenom[0]) + prenom[1:]
+    return prenom + " " + nom
+
+
+# --- Tests ---
+print(lettre_majuscule("a"))                 # A
+print(majuscules("Bonjour le monde !"))      # BONJOUR LE MONDE !
+print(minuscules("PAPA EST DEVENU RICHE"))   # papa est devenu riche
+print(formate_prenom_nom("harry Potter"))    # Harry POTTER
+print(formate_prenom_nom("LORD Voldemort"))  # Lord VOLDEMORT

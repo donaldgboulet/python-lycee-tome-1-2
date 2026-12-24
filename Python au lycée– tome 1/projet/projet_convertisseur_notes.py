@@ -1,9 +1,7 @@
 """
 Projet : Convertisseur de notes Fr => De
-
 But : convertir une note française (sur 20) en note allemande (sur 6),
 puis afficher la mention correspondante en allemand.
-
 Utilise : fonctions, paramètres, return, conditions (chapitre 4).
 
 """
